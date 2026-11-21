@@ -1,0 +1,31 @@
+Week 13 definitions
+population: the 11125 week-7 PointPillars Car targets, interior removal, random strategy
+week-7 settings unchanged: seed 6908, association bar 0.50, survival score 0.50
+categories (week-7 interior row at fraction 1):
+  A: confident empty box: interior f=1 returns at IoU >= 0.5 with score >= 0.5
+  B: sparse survivor: fewer than 20 interior points, interior f=1 returns at IoU >= 0.5 at any score
+  C: collapse: 100 or more interior points, interior f=1 retained confidence below 0.05
+a box can be a candidate in more than one category; it is drawn per category
+order: sha256("6908|gallery|<category>|<frame_id>|<pred_idx>") hex digest, lowest first
+counts: A 4 per range bin; B 6 across all ranges; C 2 per range bin
+skip rule: an entry is skipped only if its image or calib file is missing or the box does not project into the camera image; the next token is taken and the skip is logged
+gallery fractions: 0.00, 0.50, 1.00, interior removal with the week-7 draw token
+rerun check: best_iou and best_score within 0.01 of the week-7 row, f=0 also passes the week-6 check
+ground-truth match: week-3 iou_3d >= 0.70
+descriptors (all targets, no forwards):
+  groups: A: score >= 0.5; returned, score < 0.5; missed
+  shell points: points in the predicted box with each horizontal face pushed out 1.0 m (l + 2.0, w + 2.0, same z and height), minus the interior points
+  under points: points in the box footprint from the box bottom down 0.5 m
+  point test: points_in_boxes_cpu on the full cloud, the week-3 path
+  reported: n, ground-truth match share, medians of interior, shell, and under points, by group and range bin
+  descriptive only; no causal claim
+drawing:
+  camera panel: left color image, crop 1.5x the projected box, at least 90 x 60 px half-size, points colored by horizontal range, turbo, 5 to 60 m
+  BEV panels: 20 m square on the box center, forward up, points colored by lidar height viridis, -2.0 to 0.5 m
+  boxes: original predicted (black dashed), returned box at IoU >= 0.5 (red), ground-truth Cars (green)
+  body candidate figure: the first A entry in each range bin and the first C entry, by slot order
+scene figures redrawn: scene_near 006853 pred 5, scene_far 007169 pred 6, and scene_placebo (placebo region of the near car)
+candidate counts:
+  A: 1214 (0-20 m 658, 20-40 m 503, 40+ m 53)
+  B: 71 (0-20 m 0, 20-40 m 9, 40+ m 62)
+  C: 4092 (0-20 m 2618, 20-40 m 1465, 40+ m 9)

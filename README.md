@@ -115,6 +115,20 @@ PointPillars, Car. Each row changes one setting of the reference protocol. Mean 
 
 The settings change how much confidence is retained. They do not change which cars retain less: far below near and sparse below dense in every row. The two floor rows use different eligible sets (14,154 boxes at floor 0.5 and 5,883 at floor 0.9).
 
+### Cars that keep their score with an empty box
+
+PointPillars, Car. After all interior points are removed, 1,214 of the 11,125 eligible cars still return a box at IoU 0.5 with a score of at least 0.5. Each car is grouped by what that edit returns:
+
+| Group | *n* | Overlaps a labeled car (IoU ≥ 0.7) | Median interior points | Median points in a 1 m strip around the box |
+| --- | ---: | ---: | ---: | ---: |
+| Box returned, score ≥ 0.5 | 1,214 | 0.853 | 341 | 84 |
+| Box returned, score < 0.5 | 2,940 | 0.862 | 275.5 | 59 |
+| No box returned | 6,971 | 0.811 | 139 | 23 |
+
+- The cars that keep their score are mostly real, well-sampled cars with more returns just outside the box. The strip ordering holds in every range bin.
+- These counts are descriptive. No edit tests whether the strip supplies the score.
+- A seeded gallery of 24 example cars is in [`week13-outputs/images`](DIS%20Notes%20and%20Outputs/outputs%20by%20week/week13-outputs/images). The entries were drawn by a fixed rule before any image was made.
+
 ### Limits
 
 - One dataset (KITTI). Car on two checkpoints; Pedestrian and Cyclist on PointPillars only.
@@ -163,6 +177,11 @@ python week12_ablations.py --part strategy
 python week12_ablations.py --part floor
 python week12_ablations.py --part association
 python week12_ablations.py --part report
+python week13_gallery.py --part select
+python week13_gallery.py --part describe
+python week13_gallery.py --part forward
+python week13_gallery.py --part render
+python week13_gallery.py --part report
 ```
 
 Things to know before running:
@@ -186,6 +205,8 @@ Things to know before running:
 | `week11_per_class.py` | Same protocol on PointPillars Pedestrian and Cyclist | `week11-outputs` |
 | `week12_strategies.py` | Removal strategies, association rules, and table math, with a self-test (numpy only) | – |
 | `week12_ablations.py` | Ablations: removal strategy, confidence thresholds, association rule | `week12-outputs` |
+| `week13_gallery_helpers.py` | Gallery selection rule, box geometry, camera projection, and drawing, with a self-test (numpy and matplotlib only) | – |
+| `week13_gallery.py` | Qualitative gallery: seeded draw of example cars, point counts around each box, figures | `week13-outputs` |
 
 From `week7` on, each results folder has a `*_summary.txt` with the headline numbers and a `*_table.csv` with every stratum. The locked settings are in that folder's definitions or sidecar file.
 
@@ -198,7 +219,7 @@ From `week7` on, each results folder has a `*_summary.txt` with the headline num
 | Cross-architecture comparison (PV-RCNN) | Done |
 | Pedestrian and Cyclist | Done |
 | Ablations | Done |
-| Qualitative gallery | Not started |
+| Qualitative gallery | Done |
 | Final tables and reproducibility check from committed code | Not started |
 | Final report | In progress |
 
