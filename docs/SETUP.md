@@ -91,7 +91,7 @@ Replace the `C:\Users\Zachary\...` path with yours before running that block. `l
 The tree that has to exist afterward:
 
 ```text
-OpenPCDet/data/kitti/ImageSets/          # already in the repo, including val.txt
+OpenPCDet/data/kitti/ImageSets/          # in the repo: train.txt, val.txt, test.txt
 OpenPCDet/data/kitti/training/calib/
 OpenPCDet/data/kitti/training/image_2/   # 7481 png files
 OpenPCDet/data/kitti/training/label_2/
@@ -159,6 +159,28 @@ python -c "import pcdet; print(pcdet.__version__); print(pcdet.__file__)"
 ```
 
 `nvcc --version` should report release 12.1. The import should print a `0.6.0` version and a path under `$HOME/lidar-point-reliance/OpenPCDet/pcdet/__init__.py`. `requirements.txt` can pull a newer NumPy, which is why 1.26.4 is installed again after it. `av2` is imported when the dataset package loads. `kornia` is installed with `--no-deps` so it does not replace the CUDA 12.1 torch build.
+
+### Recorded environment
+
+The numbers in the paper came from this machine and env (`pcdet`), recorded on Nov 26, 2026:
+
+| Component | Version |
+| --- | --- |
+| GPU | NVIDIA GeForce RTX 4090, 24 GB |
+| NVIDIA driver (Windows host, seen from WSL) | 610.88 |
+| OS | Ubuntu 22.04 on WSL 2 |
+| Python | 3.9.25 |
+| torch | 2.1.2+cu121 (CUDA 12.1, cuDNN 8902) |
+| nvcc | 12.1 (cuda_12.1.r12.1) |
+| spconv-cu121 / cumm-cu121 | 2.3.8 / 0.7.11 |
+| numpy | 1.26.4 |
+| numba | 0.60.0 |
+| scikit-image | 0.24.0 |
+| pcdet | 0.6.0+233f849 (upstream OpenPCDet commit 233f849) |
+
+### Files OpenPCDet's own `.gitignore` would hide
+
+`OpenPCDet/.gitignore` ignores `*.yaml`, `*.sh` and every `data/` folder. Upstream OpenPCDet force-tracks its configs (`tools/cfgs/`), launch scripts (`tools/scripts/`) and dataset split files (`data/*/ImageSets/`) anyway, and this repo does the same. All of them are unmodified upstream files. A new file in one of those places has to be added with `git add -f`, or git will skip it without saying so.
 
 ## First run
 
