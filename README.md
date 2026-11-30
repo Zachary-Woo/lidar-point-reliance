@@ -1,29 +1,28 @@
 # When does a LiDAR detector stop relying on the object?
 
-> [!WARNING]
-> **IN PROGRESS / TODO.** rough. re-check as things change.
->
-> - [ ] strip week labeling
-> - [ ] review README — consistency, accuracy (steps keep changing)
-> - [ ] review other READMEs
-> - [ ] review .gitignore
-> - [ ] review code readability, adjust names where needed
-
 A stratified study of evidence dependence in 3D detection confidence.
 
 Public KITTI checkpoints are held fixed. The measurement is how much a detector's confidence depends on the LiDAR points inside a predicted box versus the surrounding scan, and whether that dependence is stronger when the object's own evidence is weak (far, sparse, or small). Nothing is trained. The detector weights are not edited.
 
-This is a semester research project (CAP 6908, Fall 2026). The report is being written in CVPR format and is not in this repository yet.
+This is a semester research project (CAP 6908 Directed Independent Study, Fall 2026). The study is complete. The final report is written in CVPR format and is not included in this repository.
 
 ## Contents
 
+- [Findings](#findings)
 - [The measurement](#the-measurement)
-- [Results so far](#results-so-far)
+- [Results](#results)
 - [Repository layout](#repository-layout)
 - [Reproducing the numbers](#reproducing-the-numbers)
 - [Scripts and what they produce](#scripts-and-what-they-produce)
-- [Status](#status)
 - [Acknowledgements](#acknowledgements)
+
+## Findings
+
+- **The score depends on the object's own points.** Deleting the points inside a predicted car box lowers its confidence in every range, point-count, and size bin. Deleting the same fraction from an empty same-sized patch, or from the scene around the box, leaves the score near 1.
+- **That dependence is strongest where the object's evidence is already weak.** Far cars and cars with few interior points lose their score sooner as points are removed and keep the least once the box is empty. Box size does not order the effect. Both PointPillars and PV-RCNN show the same range and point-count ordering.
+- **Leftover confidence is not concentrated on weak objects.** When the box is emptied, some confidence remains, as OccAM's Laser reported. That leftover is largest on near, dense cars, not on far or sparse ones. Pedestrians and cyclists keep almost none.
+- **The ordering is robust to the protocol.** On PointPillars cars it holds under random, farthest-point, and voxel-wise removal, under three eligibility floors and three overlap bars, and under nearest-center association. The settings change how much confidence is retained, not which cars retain less.
+- **The cars that stay confident with an empty box have more returns around them.** In every range bin they have more points in a 1 m strip just outside the box than the cars that lose their box. No edit tests whether those points supply the score, so this is descriptive.
 
 ## The measurement
 
@@ -43,7 +42,7 @@ Fractions are 0, 0.25, 0.5, 0.75, and 1.
 - interior point count: 0–19, 20–99, 100 and above
 - box volume: under 8 m³, 8–12 m³, 12 m³ and larger
 
-## Results so far
+## Results
 
 All numbers are on the KITTI val split (3,769 frames) and come from the summary files in [`results/`](results/).
 
@@ -125,7 +124,8 @@ PointPillars, Car. After all interior points are removed, 1,214 of the 11,125 el
 | Box returned, score < 0.5 | 2,940 | 0.862 | 275.5 | 59 |
 | No box returned | 6,971 | 0.811 | 139 | 23 |
 
-- The cars that keep their score are mostly real, well-sampled cars with more returns just outside the box. The strip ordering holds in every range bin.
+- In every range bin the cars that keep their score have the most points in the strip just outside the box, and the cars that return no box have the fewest.
+- The labeled share does not follow that order. The pooled row puts the first group ahead (0.853 against 0.811), but within 20 m and beyond 40 m the cars that return no box are labeled more often. Only the 20–40 m bin matches the pooled order.
 - These counts are descriptive. No edit tests whether the strip supplies the score.
 - A seeded gallery of 24 example cars is in [`results/gallery/images`](results/gallery/images). The entries were drawn by a fixed rule before any image was made.
 
@@ -135,12 +135,13 @@ PointPillars, Car. After all interior points are removed, 1,214 of the 11,125 el
 - The two checkpoints differ in training and operating point as well as architecture, so the Car comparison is not an isolated architecture effect.
 - The placebo is not matched on point count.
 - Ablations were run one at a time, on PointPillars cars only.
+- The numbers are point estimates without intervals. The pedestrian range ordering rests on two bins, and the far and sparse cyclist bins hold 15 and 3 boxes.
 
 ## Repository layout
 
 ```text
 README.md                    this file
-docs/SETUP.md                full setup walkthrough for a new machine
+SETUP.md                     full setup walkthrough for a new machine
 OpenPCDet/                   OpenPCDet with one local fix and the measurement scripts
   tools/*.py                 the measurement scripts (see the table below)
   tools/point_reliance/      shared library the scripts import (seeds, edits, tables, I/O)
@@ -153,7 +154,7 @@ Not in git: the KITTI data (`data/`), the checkpoints (`OpenPCDet/checkpoints/`)
 
 ## Reproducing the numbers
 
-The full walkthrough is in [docs/SETUP.md](docs/SETUP.md). In short:
+The full walkthrough is in [SETUP.md](SETUP.md). In short:
 
 1. Use Ubuntu 22.04 with an NVIDIA GPU. On Windows that means WSL.
 2. Download four KITTI object archives and the two public checkpoints.
@@ -215,19 +216,6 @@ Things to know before running:
 | `point_reliance/gallery_rules.py` | 13 | Gallery selection rule, box geometry, and camera projection, with a self-test (numpy only) | – |
 
 From `retention` on, each results folder has a summary file (`summary.txt`, `pvrcnn_summary.txt`, or `<class>_summary.txt`) with the headline numbers and a table CSV with every stratum. The locked settings are in that folder's definitions or sidecar file.
-
-## Status
-
-| Stage | State |
-| --- | --- |
-| Baseline stratification | Done |
-| Primary run and controls (PointPillars, Car) | Done |
-| Cross-architecture comparison (PV-RCNN) | Done |
-| Pedestrian and Cyclist | Done |
-| Ablations | Done |
-| Qualitative gallery | Done |
-| Final tables and reproducibility check from committed code | Not started |
-| Final report | In progress |
 
 ## Acknowledgements
 

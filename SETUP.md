@@ -1,6 +1,6 @@
 # Setup
 
-This is the full walkthrough for a new machine: the files to download, the environment, the first evaluation run, and how results get from Ubuntu back to Windows. The project overview and the results are in the [README](../README.md).
+This is the full walkthrough for a new machine: the files to download, the environment, the first evaluation run, and how results get from Ubuntu back to Windows. The project overview and the results are in the [README](README.md).
 
 Nothing here trains a model. The steps fetch KITTI and the public checkpoints, build OpenPCDet, and reproduce the published AP before any measurement script runs.
 
