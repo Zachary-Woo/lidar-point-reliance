@@ -1,4 +1,4 @@
-Week 11 definitions
+Per-class definitions
 detector: PointPillars pointpillar_7728.pth
 config: tools/cfgs/kitti_models/pointpillar.yaml
 dataset: KITTI validation split, 3769 frames

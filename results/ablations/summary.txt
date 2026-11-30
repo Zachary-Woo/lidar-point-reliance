@@ -1,9 +1,9 @@
-Week 12 summary
+Ablations summary
 detector: PointPillars, Car, KITTI val
-week-7 targets: 11125
+retention targets: 11125
 floor 0.50 new targets: 3029
 max_targets: none
-inputs: checkpoint, result.pkl, week-7 CSV, and 7481 Velodyne files unchanged
+inputs: checkpoint, result.pkl, retention CSV, and 7481 Velodyne files unchanged
 unmodified probe: passed
 
 A. removal strategy: 66750 / 66750 cells
@@ -151,7 +151,7 @@ B. confidence threshold: floor 0.50 new cells 15145 / 15145
   eligibility_floor 0.90 | interior | size 12+ m³ n=251  f=0.00 r=1.000 score=251/251 iou=251/251  f=0.25 r=0.993 score=251/251 iou=251/251  f=0.50 r=0.978 score=251/251 iou=251/251  f=0.75 r=0.919 score=247/251 iou=250/251  f=1.00 r=0.244 score=55/251 iou=122/251
 
 C. association: rule rerun cells 44500 / 44500
-  reproducibility vs week 7: rows 44500, max |d iou| 0.0000, max |d score| 0.0000, survival flag flips 0
+  reproducibility vs retention: rows 44500, max |d iou| 0.0000, max |d score| 0.0000, survival flag flips 0
   rule failures: 0
   rule decision: correctness passed
   association_bar 0.30 | interior | range 0-20 m n=4864  f=0.00 r=1.000 score=4864/4864 iou=4864/4864  f=0.25 r=0.993 score=4864/4864 iou=4864/4864  f=0.50 r=0.978 score=4857/4864 iou=4864/4864  f=0.75 r=0.929 score=4747/4864 iou=4855/4864  f=1.00 r=0.218 score=697/4864 iou=2631/4864

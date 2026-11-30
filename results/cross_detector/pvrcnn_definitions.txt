@@ -1,4 +1,4 @@
-Week 9 PV-RCNN definitions
+Cross-detector PV-RCNN definitions
 detectors: PointPillars (one-stage) and PV-RCNN (two-stage)
 dataset: KITTI validation split, 3,769 frames, Car only
 PV-RCNN checkpoint: pv_rcnn_8369.pth

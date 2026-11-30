@@ -1,4 +1,4 @@
-Week 11 summary
+Per-class summary
 class: Cyclist
 detector: PointPillars
 3D AP@R11 easy/moderate/hard: 80.0568 / 62.7228 / 59.6707

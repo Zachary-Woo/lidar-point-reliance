@@ -45,7 +45,7 @@ Fractions are 0, 0.25, 0.5, 0.75, and 1.
 
 ## Results so far
 
-All numbers are on the KITTI val split (3,769 frames) and come from the summary files in [`DIS Notes and Outputs/outputs by week/`](DIS%20Notes%20and%20Outputs/outputs%20by%20week/).
+All numbers are on the KITTI val split (3,769 frames) and come from the summary files in [`results/`](results/).
 
 ### Checkpoints reproduce the published AP
 
@@ -58,7 +58,7 @@ Compare the R11 numbers only. AP@R40 is a different number and does not match th
 
 ### Emptying the box costs more for far and sparse cars
 
-![Mean retained confidence against removal fraction for PointPillars cars, one panel per range bin, for the interior, placebo, and context edits](DIS%20Notes%20and%20Outputs/outputs%20by%20week/week7-outputs/images/retention_by_range.png)
+![Mean retained confidence against removal fraction for PointPillars cars, one panel per range bin, for the interior, placebo, and context edits](results/retention/images/retention_by_range.png)
 
 PointPillars, Car, 11,125 eligible boxes. Interior removal lowers retained confidence in every range bin, and the drop arrives sooner for farther cars. The placebo and context edits stay near 1.
 
@@ -127,7 +127,7 @@ PointPillars, Car. After all interior points are removed, 1,214 of the 11,125 el
 
 - The cars that keep their score are mostly real, well-sampled cars with more returns just outside the box. The strip ordering holds in every range bin.
 - These counts are descriptive. No edit tests whether the strip supplies the score.
-- A seeded gallery of 24 example cars is in [`week13-outputs/images`](DIS%20Notes%20and%20Outputs/outputs%20by%20week/week13-outputs/images). The entries were drawn by a fixed rule before any image was made.
+- A seeded gallery of 24 example cars is in [`results/gallery/images`](results/gallery/images). The entries were drawn by a fixed rule before any image was made.
 
 ### Limits
 
@@ -142,13 +142,14 @@ PointPillars, Car. After all interior points are removed, 1,214 of the 11,125 el
 README.md                    this file
 docs/SETUP.md                full setup walkthrough for a new machine
 OpenPCDet/                   OpenPCDet with one local fix and the measurement scripts
-  tools/week*.py             the measurement scripts (see the table below)
+  tools/*.py                 the measurement scripts (see the table below)
+  tools/point_reliance/      shared library the scripts import (seeds, edits, tables, I/O)
   pcdet/.../rotate_iou.py    CPU replacement for the Numba CUDA IoU used by KITTI eval
-DIS Notes and Outputs/
-  outputs by week/           summaries, tables, and figures for each week (results of record)
+results/
+  <stage>/                   summaries, tables, and figures for each stage (results of record)
 ```
 
-Not in git: the KITTI data (`data/`), the checkpoints (`OpenPCDet/checkpoints/`), and the large per-forward working files (`OpenPCDet/output/`).
+Not in git: the KITTI data (`data/`), the checkpoints (`OpenPCDet/checkpoints/`), the large per-forward working files (`OpenPCDet/output/<stage>/`), and the single-entry gallery images (`results/gallery/images/entries/`).
 
 ## Reproducing the numbers
 
@@ -163,52 +164,57 @@ The full walkthrough is in [docs/SETUP.md](docs/SETUP.md). In short:
 ```bash
 conda activate pcdet
 cd "$HOME/lidar-point-reliance/OpenPCDet/tools"
-python week3_per_detection_table.py
-python week4_baseline_stratification.py
-python week5_intervention_harness.py
-python week6_pilot.py
-python week7_stratified.py
-python week9_cross_detector.py
-python week11_per_class.py
-python week12_strategies.py
-python week12_ablations.py --part draw
-python week12_ablations.py --part probe
-python week12_ablations.py --part strategy
-python week12_ablations.py --part floor
-python week12_ablations.py --part association
-python week12_ablations.py --part report
-python week13_gallery.py --part select
-python week13_gallery.py --part describe
-python week13_gallery.py --part forward
-python week13_gallery.py --part render
-python week13_gallery.py --part report
+python detection_table.py
+python baseline.py
+python harness_check.py
+python pilot.py
+python retention.py
+python cross_detector.py --copy-dir ../../results/cross_detector
+python per_class.py
+python -m point_reliance.strategies
+python ablations.py --part draw
+python ablations.py --part probe
+python ablations.py --part strategy
+python ablations.py --part floor
+python ablations.py --part association
+python ablations.py --part report
+python gallery.py --part select
+python gallery.py --part describe
+python gallery.py --part forward
+python gallery.py --part render
+python gallery.py --part report
+python verify_outputs.py
 ```
 
 Things to know before running:
 
 - Every script reads saved predictions and edits clouds in memory. No script overwrites a Velodyne file or `result.pkl`.
-- The long scripts (`week7`, `week9`, `week11`, `week12_ablations`) run from tens of thousands to a few hundred thousand forward passes each. They append one row per finished cell and resume from the finished rows when rerun.
-- `week11_per_class.py` and the forward parts of `week12_ablations.py` exit with code 75 when they pause. Rerun the same command.
+- The long scripts (`retention.py`, `cross_detector.py`, `per_class.py`, `ablations.py`) run from tens of thousands to a few hundred thousand forward passes each. They append one row per finished cell and resume from the finished rows when rerun.
+- `retention.py`, `cross_detector.py`, `per_class.py`, and the forward parts of `ablations.py` exit with code 75 when they pause for a chunked restart. Rerun the same command.
+- `cross_detector.py` only refreshes `results/cross_detector` when `--copy-dir` is given, as above.
+- `verify_outputs.py` and `make_figures.py` need no GPU, torch, or KITTI data. `verify_outputs.py` rebuilds every committed table that can be derived from other committed files and checks it against the copy in `results/`. `make_figures.py` redraws the committed figures that no run script draws (needs matplotlib); the detection-table raw-distributions figure also needs the full per-detection table in `OpenPCDet/output/detection_table/` and is skipped where that file is absent. It writes to `OpenPCDet/output/make_figures_scratch` unless given `--overwrite-committed`.
 - The draw seed is 6908.
-- The summary files in `outputs by week/` are the results of record. Read them there; do not launch a long run to inspect a number.
+- The summary files in `results/` are the results of record. Read them there; do not launch a long run to inspect a number.
 
 ## Scripts and what they produce
 
-| Script | What it does | Results folder |
-| --- | --- | --- |
-| `week3_per_detection_table.py` | One row per predicted Car box: range, interior point count, box size, best IoU to ground truth | `week3-outputs` |
-| `week4_baseline_stratification.py` | AP, confidence, and calibration error by range, point count, and volume; reliability diagrams | `week4-outputs` |
-| `week5_intervention_harness.py` | Correctness check of the edit, the forward pass, and the association on a five-target smoke set | `week5-outputs` |
-| `week6_pilot.py` | 200-detection pilot that fixed the metric definitions | `week6-outputs` |
-| `week7_stratified.py` | Primary run: every eligible PointPillars Car under the interior, placebo, and context edits | `week7-outputs` |
-| `week9_cross_detector.py` | Same protocol on PV-RCNN, and the comparison with PointPillars | `week9-outputs` |
-| `week11_per_class.py` | Same protocol on PointPillars Pedestrian and Cyclist | `week11-outputs` |
-| `week12_strategies.py` | Removal strategies, association rules, and table math, with a self-test (numpy only) | – |
-| `week12_ablations.py` | Ablations: removal strategy, confidence thresholds, association rule | `week12-outputs` |
-| `week13_gallery_helpers.py` | Gallery selection rule, box geometry, camera projection, and drawing, with a self-test (numpy and matplotlib only) | – |
-| `week13_gallery.py` | Qualitative gallery: seeded draw of example cars, point counts around each box, figures | `week13-outputs` |
+| Script | Syllabus week | What it does | Results folder |
+| --- | --- | --- | --- |
+| `detection_table.py` | 3 | One row per predicted Car box: range, interior point count, box size, best IoU to ground truth | `results/detection_table` |
+| `baseline.py` | 4 | AP, confidence, and calibration error by range, point count, and volume; reliability diagrams | `results/baseline` |
+| `harness_check.py` | 5 | Correctness check of the edit, the forward pass, and the association on a five-target smoke set | `results/harness_check` |
+| `pilot.py` | 6 | 200-detection pilot that fixed the metric definitions | `results/pilot` |
+| `retention.py` | 7 | Primary run: every eligible PointPillars Car under the interior, placebo, and context edits | `results/retention` |
+| `cross_detector.py` | 9 | Same protocol on PV-RCNN, and the comparison with PointPillars | `results/cross_detector` |
+| `per_class.py` | 11 | Same protocol on PointPillars Pedestrian and Cyclist | `results/per_class` |
+| `ablations.py` | 12 | Ablations: removal strategy, confidence thresholds, association rule | `results/ablations` |
+| `gallery.py` | 13 | Qualitative gallery: seeded draw of example cars, point counts around each box, figures | `results/gallery` |
+| `verify_outputs.py` | 14 | CPU-only reproducibility check of the committed tables against the committed inputs | – |
+| `make_figures.py` | 14 | Redraws the committed detection-table, baseline, pilot, and retention figures that no run script draws, from committed CSVs | – |
+| `point_reliance/strategies.py` | 12 | Removal strategies, association rules, and table math, with a self-test (`python -m point_reliance.strategies`, numpy only) | – |
+| `point_reliance/gallery_rules.py` | 13 | Gallery selection rule, box geometry, and camera projection, with a self-test (numpy only) | – |
 
-From `week7` on, each results folder has a `*_summary.txt` with the headline numbers and a `*_table.csv` with every stratum. The locked settings are in that folder's definitions or sidecar file.
+From `retention` on, each results folder has a summary file (`summary.txt`, `pvrcnn_summary.txt`, or `<class>_summary.txt`) with the headline numbers and a table CSV with every stratum. The locked settings are in that folder's definitions or sidecar file.
 
 ## Status
 

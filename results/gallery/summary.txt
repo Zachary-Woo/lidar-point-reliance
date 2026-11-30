@@ -1,4 +1,4 @@
-Week 13 summary
+Gallery summary
 
 selection and definitions reproduced: yes
 
@@ -13,7 +13,7 @@ skipped: 0
 
 Rerun check
 boxes 24, cells 72 of 72, mismatches 0, max difference 0.0000
-inputs: checkpoint, result.pkl, week-7 CSV, and 7481 Velodyne files unchanged
+inputs: checkpoint, result.pkl, retention CSV, and 7481 Velodyne files unchanged
 
 Descriptors (interior f=1 group by range; medians)
 A: score >= 0.5        0-20 m     n   658  GT>=0.7 0.869  interior  712.5  shell  201.0  under   99.5

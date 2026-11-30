@@ -1,4 +1,4 @@
-Week 11 summary
+Per-class summary
 class: Pedestrian
 detector: PointPillars
 3D AP@R11 easy/moderate/hard: 57.7699 / 52.2951 / 47.9211

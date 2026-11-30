@@ -1,4 +1,4 @@
-Week 4 baseline summary
+Baseline summary
 unstratified Car 3D AP@R11 easy/mod/hard: 86.4659 / 77.2898 / 74.6573
 unstratified Car 3D AP@R40 easy/mod/hard: 87.7581 / 78.3988 / 75.1863
 primary unstratified number: moderate 3D AP@R11 = 77.2898 (target 77.2898)

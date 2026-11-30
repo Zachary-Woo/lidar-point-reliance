@@ -1,4 +1,4 @@
-Week 6 pilot summary
+Pilot summary
 eligible: 11125 (score >= 0.70, num_points_in_box >= 1)
 eligible by range: 0-20 m 4864, 20-40 m 4868, 40+ m 1393
 eligible gt_matched: 10478

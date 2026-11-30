@@ -1,0 +1,37 @@
+Week 13 summary
+
+selection and definitions reproduced: yes
+
+Candidates and entries
+A candidates: 0-20 m 658, 20-40 m 503, 40+ m 53
+B candidates: 0-20 m 0, 20-40 m 9, 40+ m 62
+C candidates: 0-20 m 2618, 20-40 m 1465, 40+ m 9
+A chosen: 12, of them ground-truth IoU >= 0.7: 9
+B chosen: 6, of them ground-truth IoU >= 0.7: 3
+C chosen: 6, of them ground-truth IoU >= 0.7: 6
+skipped: 0
+
+Rerun check
+boxes 24, cells 72 of 72, mismatches 0, max difference 0.0000
+inputs: checkpoint, result.pkl, week-7 CSV, and 7481 Velodyne files unchanged
+
+Descriptors (interior f=1 group by range; medians)
+A: score >= 0.5        0-20 m     n   658  GT>=0.7 0.869  interior  712.5  shell  201.0  under   99.5
+A: score >= 0.5        20-40 m    n   503  GT>=0.7 0.865  interior  135.0  shell   34.0  under   16.0
+A: score >= 0.5        40+ m      n    53  GT>=0.7 0.528  interior   32.0  shell   13.0  under    0.0
+A: score >= 0.5        all ranges n  1214  GT>=0.7 0.853  interior  341.0  shell   84.0  under   36.0
+returned, score < 0.5  0-20 m     n  1555  GT>=0.7 0.910  interior  753.0  shell  176.0  under  100.0
+returned, score < 0.5  20-40 m    n  1186  GT>=0.7 0.854  interior  115.0  shell   24.0  under   10.0
+returned, score < 0.5  40+ m      n   199  GT>=0.7 0.538  interior   29.0  shell    9.0  under    0.0
+returned, score < 0.5  all ranges n  2940  GT>=0.7 0.862  interior  275.5  shell   59.0  under   29.0
+missed                 0-20 m     n  2651  GT>=0.7 0.918  interior  685.0  shell  123.0  under  105.0
+missed                 20-40 m    n  3179  GT>=0.7 0.809  interior   93.0  shell   16.0  under    9.0
+missed                 40+ m      n  1141  GT>=0.7 0.565  interior   30.0  shell    4.0  under    0.0
+missed                 all ranges n  6971  GT>=0.7 0.811  interior  139.0  shell   23.0  under   15.0
+interior points outside the enlarged shell box (should be 0): 0
+
+Images
+composite and scene figures: gallery_A_0-20_m.png, gallery_A_20-40_m.png, gallery_A_40__m.png, gallery_B.png, gallery_C_0-20_m.png, gallery_C_20-40_m.png, gallery_C_40__m.png, gallery_body.png, scene_far.png, scene_near.png, scene_placebo.png
+
+correctness failures: 0
+decision: correctness passed

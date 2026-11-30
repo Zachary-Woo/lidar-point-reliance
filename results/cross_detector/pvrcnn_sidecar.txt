@@ -1,4 +1,4 @@
-Week 9 PV-RCNN sidecar
+Cross-detector PV-RCNN sidecar
 detector: PV-RCNN
 architecture: two-stage
 checkpoint: pv_rcnn_8369.pth

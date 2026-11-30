@@ -1,8 +1,11 @@
 # Locally Downloaded Dataset
 data/
 
-# DIS (Directed Independent Study) syllabus
-DIS Notes and Outputs/dis syllabus/
+# DIS (Directed Independent Study) final paper drafts
+DIS Notes and Outputs/dis syllabus/final-paper/
+
+# Outputs By Week (Hidden for cleanup and consistency purposes)
+# DIS Notes and Outputs/outputs by week/
 
 # Reference papers locally downloaded
 DIS Notes and Outputs/reference papers/
@@ -17,5 +20,5 @@ DIS Notes and Outputs/weekly update pdfs/
 OpenPCDet/checkpoints/
 OpenPCDet/Miniconda3-latest-Linux-x86_64.sh
 
-# Week 13 single-entry gallery images (the combined figures are kept)
-DIS Notes and Outputs/outputs by week/week13-outputs/images/entries/
+# Single-entry gallery images (the combined figures are kept)
+results/gallery/images/entries/

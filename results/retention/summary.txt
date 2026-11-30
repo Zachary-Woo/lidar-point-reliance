@@ -1,4 +1,4 @@
-Week 7 summary
+Retention summary
 eligible: 11125 (score >= 0.70, num_points_in_box >= 1)
 eligible by range: 0-20 m 4864, 20-40 m 4868, 40+ m 1393
 eligible gt_matched: 10478
@@ -11,7 +11,7 @@ conditions: interior placebo context
 association bar: 0.50
 score survival threshold: 0.50
 eval batch size: 4
-definitions: locked by week 6
+definitions: locked by the pilot
 correctness:
   failures: 0
   training/velodyne size and mtime unchanged (7481 files); result.pkl unchanged
@@ -178,4 +178,4 @@ context | size | 12+ m³  n=744
   f=0.50  mean_removed=58562.185  mean_retained=0.996642  score_survival=0.998656 (743/744)  iou_survival=1.000000 (744/744)
   f=0.75  mean_removed=87843.276  mean_retained=0.997028  score_survival=0.997312 (742/744)  iou_survival=1.000000 (744/744)
   f=1.00  mean_removed=117124.356  mean_retained=1.054831  score_survival=0.993280 (739/744)  iou_survival=0.993280 (739/744)
-joint rates: week7_table.csv
+joint rates: table.csv

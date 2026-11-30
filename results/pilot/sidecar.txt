@@ -1,9 +1,9 @@
-Week 6 pilot sidecar
+Pilot sidecar
 seed: 6908
 fractions: 0.00, 0.25, 0.50, 0.75, 1.00
 num_removed: Python round(fraction * num_points_before), half even
 operation: one random interior delete on an in-memory copy
-eval batch: 4 (week-1 test.py batch). Only the target frame is edited.
+eval batch: 4 (locked test.py batch). Only the target frame is edited.
 association: highest 3D IoU of a new Car box to the original predicted box
 iou helper: d3_box_overlap on KITTI camera boxes
 association bar: 0.50

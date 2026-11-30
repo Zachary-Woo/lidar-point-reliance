@@ -1,4 +1,4 @@
-Week 3 table definitions
+Detection table definitions
 range_m: horizontal Euclidean distance of the predicted box center
   from the lidar origin, sqrt(box_x^2 + box_y^2), lidar frame.
   Not 3D Euclidean. Not camera Z.

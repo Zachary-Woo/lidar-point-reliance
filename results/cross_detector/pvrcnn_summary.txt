@@ -1,4 +1,4 @@
-Week 9 PV-RCNN summary
+Cross-detector PV-RCNN summary
 detector: PV-RCNN (two-stage)
 checkpoint: pv_rcnn_8369.pth
 checkpoint source: https://drive.google.com/file/d/1lIOq4Hxr0W3qsX83ilQv0nk1Cls6KAr-/view
@@ -183,6 +183,6 @@ context | size | 12+ m³  n=1455
   f=0.50  mean_removed=58560.063  mean_retained=0.996926  score_survival=0.989003 (1439/1455)  iou_survival=0.997251 (1451/1455)
   f=0.75  mean_removed=87840.089  mean_retained=0.989704  score_survival=0.980069 (1426/1455)  iou_survival=0.991753 (1443/1455)
   f=1.00  mean_removed=117120.122  mean_retained=1.009659  score_survival=0.986942 (1436/1455)  iou_survival=0.991753 (1443/1455)
-full PV-RCNN aggregates: week9_pvrcnn_table.csv
-cross-detector aggregates: week9_comparison.csv
-paper table: cross_detector_comparison.tex
+full PV-RCNN aggregates: pvrcnn_table.csv
+cross-detector aggregates: comparison.csv
+paper table: comparison.tex
