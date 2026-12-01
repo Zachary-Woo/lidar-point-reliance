@@ -4,7 +4,7 @@ A stratified study of evidence dependence in 3D detection confidence.
 
 Public KITTI checkpoints are held fixed. The measurement is how much a detector's confidence depends on the LiDAR points inside a predicted box versus the surrounding scan, and whether that dependence is stronger when the object's own evidence is weak (far, sparse, or small). Nothing is trained. The detector weights are not edited.
 
-This is a semester research project (CAP 6908 Directed Independent Study, Fall 2026). The study is complete. The final report is written in CVPR format and is not included in this repository.
+This is a semester research project (CAP 6908 Directed Independent Study, Fall 2026). The study is complete. The final report, in CVPR format, is [here](DIS%20Notes%20and%20Outputs/final-paper/5103450-Zachary-Wood-DIS-Final-Report.pdf).
 
 ## Contents
 
